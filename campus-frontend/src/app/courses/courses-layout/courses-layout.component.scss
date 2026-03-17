@@ -1,0 +1,13 @@
+.courses-container {
+  min-height: 100vh;
+  background-color: var(--bs-body-bg);
+}
+
+.courses-header {
+  border-bottom: 3px solid #0d6efd;
+
+  h1 {
+    font-weight: 600;
+    color: var(--bs-body-color);
+  }
+}

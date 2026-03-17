@@ -1,0 +1,231 @@
+.course-row {
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.input-group-text {
+  border-right: 0;
+}
+
+.form-control, .form-select {
+  &:focus {
+    border-color: #ced4da;
+    box-shadow: none;
+  }
+}
+
+// View toggle buttons
+.btn-group {
+  .btn {
+    &:focus {
+      box-shadow: none;
+    }
+  }
+}
+
+// ============================================================
+// Card View — Themed Headers
+// ============================================================
+
+.course-card {
+  border: none;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.12) !important;
+
+    .header-icon {
+      transform: scale(1.1);
+    }
+  }
+
+  .card-body {
+    padding: 1.25rem;
+
+    h6 {
+      color: #212529;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+  }
+
+  .card-footer {
+    padding: 0.85rem 1.25rem;
+  }
+}
+
+// Themed card header
+.card-header-themed {
+  position: relative;
+  padding: 1.5rem 1.25rem 1.25rem;
+  overflow: hidden;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+// Background pattern overlay
+.header-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image:
+    radial-gradient(circle at 20% 50%, white 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, white 1.5px, transparent 1.5px),
+    radial-gradient(circle at 50% 80%, white 1px, transparent 1px);
+  background-size: 40px 40px, 60px 60px, 50px 50px;
+}
+
+// Floating department icon
+.header-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+
+  i {
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.9);
+  }
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+}
+
+.course-code {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.dept-label {
+  display: block;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 0.15rem;
+}
+
+// Status pill
+.status-pill {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+
+  &.status-active {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+  }
+
+  &.status-inactive {
+    background: rgba(220, 53, 69, 0.8);
+    color: white;
+  }
+}
+
+// Department color themes
+.dept-cs {
+  background: linear-gradient(135deg, #6366f1 0%, #4f46e5 50%, #4338ca 100%);
+}
+
+.dept-ee {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 50%, #b45309 100%);
+}
+
+.dept-telecom {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 50%, #0e7490 100%);
+}
+
+.dept-math {
+  background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%);
+}
+
+.dept-physics {
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 50%, #6d28d9 100%);
+}
+
+.dept-default {
+  background: linear-gradient(135deg, #667eea 0%, #5a67d8 50%, #4c51bf 100%);
+}
+
+// Course description
+.course-desc {
+  min-height: 2.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.5;
+}
+
+// Info chips
+.info-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+
+  &.level-bachelor {
+    background: #eff6ff;
+    color: #2563eb;
+    border-color: #bfdbfe;
+  }
+
+  &.level-master {
+    background: #ecfeff;
+    color: #0891b2;
+    border-color: #a5f3fc;
+  }
+
+  &.level-phd {
+    background: #fefce8;
+    color: #a16207;
+    border-color: #fde68a;
+  }
+
+  &.mandatory-chip {
+    background: #fef9c3;
+    color: #a16207;
+    border-color: #fde047;
+  }
+
+  &.optional-chip {
+    background: #f1f5f9;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+  }
+}

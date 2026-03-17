@@ -1,0 +1,43 @@
+/* -------------------------------
+   Vendor imports (MUST be first)
+-------------------------------- */
+
+/* FontAwesome config MUST be before @use */
+$fa-font-path: '/assets/webfonts';
+
+@use 'bootstrap/scss/bootstrap.scss';
+@use '@fortawesome/fontawesome-free/scss/fontawesome';
+@use '@fortawesome/fontawesome-free/scss/solid';
+@use '@fortawesome/fontawesome-free/scss/regular';
+@use '@fortawesome/fontawesome-free/scss/brands';
+
+
+/* -------------------------------
+   Global layout rules
+-------------------------------- */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+/* ── Dark mode: fix hardcoded Bootstrap utility classes ── */
+[data-bs-theme="dark"] {
+  // bg-white is not theme-aware — remap to the card surface colour
+  .bg-white {
+    background-color: var(--bs-card-bg) !important;
+    color: var(--bs-body-color) !important;
+  }
+
+  // Search-bar icon spans use bg-white but need to match the input
+  .input-group-text.bg-white {
+    background-color: var(--bs-body-secondary-bg) !important;
+    border-color: var(--bs-border-color) !important;
+    color: var(--bs-body-color) !important;
+  }
+}

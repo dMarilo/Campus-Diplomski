@@ -1,0 +1,572 @@
+<div class="profile-preview-container">
+  <div class="container py-4">
+    <!-- Header with back button -->
+    <div class="mb-4">
+      <button class="btn btn-link text-decoration-none p-0" routerLink="/dashboard">
+        <i class="fa fa-arrow-left me-2"></i>
+        <span>Back to Dashboard</span>
+      </button>
+    </div>
+
+    @if (profile()) {
+      <!-- Main Profile Card -->
+      <div class="row g-4">
+        <!-- Left Column - Profile Card -->
+        <div class="col-lg-4">
+          <div class="card shadow-lg border-0 sticky-top" style="top: 20px;">
+            <!-- Profile Header -->
+            <div class="profile-header">
+              <div class="profile-avatar">
+                <img
+                  [src]="getProfileAvatar()"
+                  [alt]="profile()!.name + ' Avatar'"
+                  class="avatar-img"
+                />
+              </div>
+              <div class="text-center text-white p-3">
+                <h3 class="mb-1 fw-bold">{{ profile()!.name }}</h3>
+                <p class="mb-0 opacity-75">{{ profile()!.email }}</p>
+              </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="card-body">
+              <!-- Student Stats -->
+              @if (studentProfile) {
+                <div class="row g-3 text-center mb-4">
+                  <div class="col-6">
+                    <div class="stat-card bg-primary bg-opacity-10 rounded p-3">
+                      <div class="stat-icon text-primary mb-2">
+                        <i class="fa fa-graduation-cap fa-2x"></i>
+                      </div>
+                      <h4 class="mb-0 fw-bold text-primary">Year {{ studentProfile.year_of_study }}</h4>
+                      <small class="text-muted">Year of Study</small>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="stat-card bg-success bg-opacity-10 rounded p-3">
+                      <div class="stat-icon text-success mb-2">
+                        <i class="fa fa-chart-line fa-2x"></i>
+                      </div>
+                      <h4 class="mb-0 fw-bold text-success">{{ studentProfile.gpa || 'N/A' }}</h4>
+                      <small class="text-muted">GPA</small>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              <!-- Professor Stats -->
+              @if (professorProfile) {
+                <div class="row g-3 text-center mb-4">
+                  <div class="col-12">
+                    <div class="stat-card bg-primary bg-opacity-10 rounded p-3">
+                      <div class="stat-icon text-primary mb-2">
+                        <i class="fa fa-chalkboard-teacher fa-2x"></i>
+                      </div>
+                      <h4 class="mb-0 fw-bold text-primary">{{ professorProfile.academic_title || 'Professor' }}</h4>
+                      <small class="text-muted">Academic Title</small>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              <!-- Admin Stats -->
+              @if (isAdmin()) {
+                <div class="row g-3 text-center mb-4">
+                  <div class="col-12">
+                    <div class="stat-card bg-danger bg-opacity-10 rounded p-3">
+                      <div class="stat-icon text-danger mb-2">
+                        <i class="fa fa-user-shield fa-2x"></i>
+                      </div>
+                      <h4 class="mb-0 fw-bold text-danger">Administrator</h4>
+                      <small class="text-muted">System Admin</small>
+                    </div>
+                  </div>
+                </div>
+              }
+
+              <!-- Status Badge -->
+              <div class="text-center mb-4">
+                <span
+                  class="badge px-3 py-2"
+                  [ngClass]="getStatusBadgeClass(profile()!.status)">
+                  <i class="fa fa-circle me-1"></i>
+                  {{ profile()!.status | titlecase }}
+                </span>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="d-grid gap-2">
+                @if (!isAdmin()) {
+                  <button class="btn btn-primary btn-lg" (click)="openEditForm()">
+                    <i class="fa fa-edit me-2"></i>Edit Profile
+                  </button>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column - Profile Details -->
+        <div class="col-lg-8">
+          <!-- Student Profile Details -->
+          @if (studentProfile) {
+            <!-- Personal Information -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-white border-0 pt-4 px-4">
+                <h4 class="mb-0 fw-bold">
+                  <i class="fa fa-user text-primary me-2"></i>Personal Information
+                </h4>
+              </div>
+              <div class="card-body p-4">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">First Name</label>
+                      <p class="detail-value">{{ studentProfile.first_name }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Last Name</label>
+                      <p class="detail-value">{{ studentProfile.last_name }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Email</label>
+                      <p class="detail-value">{{ studentProfile.email }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Phone</label>
+                      <p class="detail-value">{{ studentProfile.phone || 'Not provided' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Date of Birth</label>
+                      <p class="detail-value">{{ studentProfile.date_of_birth ? (studentProfile.date_of_birth | date: 'mediumDate') : 'Not provided' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Gender</label>
+                      <p class="detail-value">{{ studentProfile.gender ? (studentProfile.gender | titlecase) : 'Not provided' }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Academic Information -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-white border-0 pt-4 px-4">
+                <h4 class="mb-0 fw-bold">
+                  <i class="fa fa-graduation-cap text-primary me-2"></i>Academic Information
+                </h4>
+              </div>
+              <div class="card-body p-4">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Student Index</label>
+                      <p class="detail-value">{{ studentProfile.student_index || 'Not assigned' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Student Code</label>
+                      <p class="detail-value">{{ studentProfile.code || 'Not assigned' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Year of Study</label>
+                      <p class="detail-value">Year {{ studentProfile.year_of_study }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Department</label>
+                      <p class="detail-value">{{ studentProfile.department || 'Not assigned' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">GPA</label>
+                      <p class="detail-value">{{ studentProfile.gpa || 'Not calculated' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Academic Status</label>
+                      <p class="detail-value">{{ studentProfile.status | titlecase }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Exam Results (Students only) -->
+          @if (studentProfile) {
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-white border-0 pt-4 px-4">
+                <div class="d-flex justify-content-between align-items-center">
+                  <h4 class="mb-0 fw-bold">
+                    <i class="fa fa-file-alt text-primary me-2"></i>Exam Results
+                  </h4>
+                  <div class="d-flex gap-2">
+                    <span class="badge bg-success px-3 py-2">
+                      <i class="fa fa-check me-1"></i>{{ passedExams() }} Passed
+                    </span>
+                    <span class="badge bg-danger px-3 py-2">
+                      <i class="fa fa-times me-1"></i>{{ failedExams() }} Failed
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div class="card-body p-4">
+                @if (loadingExamResults()) {
+                  <div class="text-center py-5">
+                    <div class="spinner-border text-primary" role="status">
+                      <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3 text-muted">Loading exam results...</p>
+                  </div>
+                } @else if (examResults().length === 0) {
+                  <div class="text-center py-5">
+                    <i class="fa fa-file-alt fa-3x text-muted mb-3"></i>
+                    <p class="text-muted mb-0">No exam results found</p>
+                  </div>
+                } @else {
+                  <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Exam</th>
+                          <th>Class</th>
+                          <th>Type</th>
+                          <th>Date</th>
+                          <th class="text-center">Grade</th>
+                          <th class="text-center">Result</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        @for (result of examResults(); track result.id) {
+                          <tr>
+                            <td class="fw-semibold">{{ result.exam_title }}</td>
+                            <td class="text-muted">{{ result.class_name || 'N/A' }}</td>
+                            <td>
+                              <span class="badge bg-secondary text-capitalize">{{ result.exam_type }}</span>
+                            </td>
+                            <td class="text-muted">
+                              {{ result.exam_date ? (result.exam_date | date:'mediumDate') : 'N/A' }}
+                            </td>
+                            <td class="text-center">
+                              @if (result.grade !== null) {
+                                <span class="fw-bold fs-5">{{ result.grade }}/10</span>
+                              } @else {
+                                <span class="text-muted">Not graded</span>
+                              }
+                            </td>
+                            <td class="text-center">
+                              @if (result.passed) {
+                                <span class="badge bg-success px-3 py-2">
+                                  <i class="fa fa-check-circle me-1"></i>Passed
+                                </span>
+                              } @else {
+                                <span class="badge bg-danger px-3 py-2">
+                                  <i class="fa fa-times-circle me-1"></i>Failed
+                                </span>
+                              }
+                            </td>
+                          </tr>
+                        }
+                      </tbody>
+                    </table>
+                  </div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Professor Profile Details -->
+          @if (professorProfile) {
+            <!-- Personal Information -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-white border-0 pt-4 px-4">
+                <h4 class="mb-0 fw-bold">
+                  <i class="fa fa-user text-primary me-2"></i>Personal Information
+                </h4>
+              </div>
+              <div class="card-body p-4">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">First Name</label>
+                      <p class="detail-value">{{ professorProfile.first_name }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Last Name</label>
+                      <p class="detail-value">{{ professorProfile.last_name }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Email</label>
+                      <p class="detail-value">{{ professorProfile.email }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Phone</label>
+                      <p class="detail-value">{{ professorProfile.phone || 'Not provided' }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Professional Information -->
+            <div class="card shadow-sm border-0 mb-4">
+              <div class="card-header bg-white border-0 pt-4 px-4">
+                <h4 class="mb-0 fw-bold">
+                  <i class="fa fa-briefcase text-primary me-2"></i>Professional Information
+                </h4>
+              </div>
+              <div class="card-body p-4">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Professor Code</label>
+                      <p class="detail-value">{{ professorProfile.code || 'Not assigned' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Academic Title</label>
+                      <p class="detail-value">{{ professorProfile.academic_title || 'Not specified' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Department</label>
+                      <p class="detail-value">{{ professorProfile.department || 'Not assigned' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Employment Type</label>
+                      <p class="detail-value">{{ formatEmploymentType(professorProfile.employment_type) }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Office Location</label>
+                      <p class="detail-value">{{ professorProfile.office_location || 'Not assigned' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Office Hours</label>
+                      <p class="detail-value">{{ professorProfile.office_hours || 'Not set' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Status</label>
+                      <p class="detail-value">{{ professorProfile.status | titlecase }}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          }
+
+          <!-- Account Information (All Users) -->
+          <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white border-0 pt-4 px-4">
+              <h4 class="mb-0 fw-bold">
+                <i class="fa fa-id-card text-primary me-2"></i>Account Information
+              </h4>
+            </div>
+            <div class="card-body p-4">
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="detail-item">
+                    <label class="detail-label">User ID</label>
+                    <p class="detail-value">{{ profile()!.id }}</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="detail-item">
+                    <label class="detail-label">Email Address</label>
+                    <p class="detail-value">{{ profile()!.email }}</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="detail-item">
+                    <label class="detail-label">Account Type</label>
+                    <p class="detail-value">{{ profile()!.type | titlecase }}</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="detail-item">
+                    <label class="detail-label">Account Status</label>
+                    <p class="detail-value">{{ profile()!.status | titlecase }}</p>
+                  </div>
+                </div>
+                @if (studentProfile) {
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Created At</label>
+                      <p class="detail-value">{{ studentProfile.created_at | date: 'medium' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Last Updated</label>
+                      <p class="detail-value">{{ studentProfile.updated_at | date: 'medium' }}</p>
+                    </div>
+                  </div>
+                }
+                @if (professorProfile) {
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Created At</label>
+                      <p class="detail-value">{{ professorProfile.created_at | date: 'medium' }}</p>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="detail-item">
+                      <label class="detail-label">Last Updated</label>
+                      <p class="detail-value">{{ professorProfile.updated_at | date: 'medium' }}</p>
+                    </div>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <!-- Loading State -->
+      <div class="text-center py-5">
+        <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+          <span class="visually-hidden">Loading...</span>
+        </div>
+        <p class="mt-3 text-muted fs-5">Loading profile...</p>
+      </div>
+    }
+  </div>
+</div>
+
+<!-- Edit Profile Modal -->
+@if (isEditing()) {
+  <div class="modal-backdrop-custom" (click)="closeEditForm()"></div>
+  <div class="edit-modal">
+    <div class="edit-modal-dialog">
+      <div class="card border-0 shadow-lg">
+        <!-- Modal Header -->
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3 px-4">
+          <h5 class="mb-0 fw-bold">
+            <i class="fa fa-edit me-2"></i>Edit Profile
+          </h5>
+          <button class="btn-close btn-close-white" (click)="closeEditForm()"></button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="card-body p-4">
+          @if (saveError()) {
+            <div class="alert alert-danger d-flex align-items-center mb-4" role="alert">
+              <i class="fa fa-exclamation-circle me-2"></i>
+              {{ saveError() }}
+            </div>
+          }
+          @if (saveSuccess()) {
+            <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+              <i class="fa fa-check-circle me-2"></i>
+              Profile saved successfully!
+            </div>
+          }
+
+          <!-- Student Edit Form -->
+          @if (studentProfile) {
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">First Name</label>
+                <input type="text" class="form-control" [(ngModel)]="studentForm.first_name" placeholder="First name" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Last Name</label>
+                <input type="text" class="form-control" [(ngModel)]="studentForm.last_name" placeholder="Last name" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone</label>
+                <input type="tel" class="form-control" [(ngModel)]="studentForm.phone" placeholder="Phone number" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Date of Birth</label>
+                <input type="date" class="form-control" [(ngModel)]="studentForm.date_of_birth" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Gender</label>
+                <select class="form-select" [(ngModel)]="studentForm.gender">
+                  <option value="">Not specified</option>
+                  <option value="male">Male</option>
+                  <option value="female">Female</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+            </div>
+          }
+
+          <!-- Professor Edit Form -->
+          @if (professorProfile) {
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">First Name</label>
+                <input type="text" class="form-control" [(ngModel)]="professorForm.first_name" placeholder="First name" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Last Name</label>
+                <input type="text" class="form-control" [(ngModel)]="professorForm.last_name" placeholder="Last name" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Phone</label>
+                <input type="tel" class="form-control" [(ngModel)]="professorForm.phone" placeholder="Phone number" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Office Location</label>
+                <input type="text" class="form-control" [(ngModel)]="professorForm.office_location" placeholder="e.g. Building A, Room 101" />
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold">Office Hours</label>
+                <input type="text" class="form-control" [(ngModel)]="professorForm.office_hours" placeholder="e.g. Mon & Wed 10:00-12:00" />
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="card-footer bg-white border-0 d-flex justify-content-end gap-2 px-4 pb-4">
+          <button class="btn btn-outline-secondary" (click)="closeEditForm()" [disabled]="isSaving()">
+            Cancel
+          </button>
+          <button class="btn btn-primary px-4" (click)="saveProfile()" [disabled]="isSaving()">
+            @if (isSaving()) {
+              <span class="spinner-border spinner-border-sm me-2" role="status"></span>Saving...
+            } @else {
+              <i class="fa fa-save me-2"></i>Save Changes
+            }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

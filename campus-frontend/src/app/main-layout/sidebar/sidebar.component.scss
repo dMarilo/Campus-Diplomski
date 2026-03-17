@@ -1,0 +1,110 @@
+.nav-link {
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.25rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+  }
+
+  &.active {
+    background-color: var(--bs-primary);
+    color: white !important;
+
+    i {
+      color: white;
+    }
+  }
+
+  i {
+    width: 20px;
+    text-align: center;
+    color: var(--bs-secondary-color);
+  }
+}
+
+.btn-outline-primary {
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.1);
+  }
+
+  img {
+    border: 2px solid var(--bs-primary);
+  }
+}
+
+.dropdown-menu {
+  border-radius: 0.5rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  border: none;
+  margin-top: 0.5rem;
+}
+
+.dropdown-item {
+  padding: 0.75rem 1rem;
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+
+  &:hover {
+    background-color: var(--bs-tertiary-bg);
+    padding-left: 1.25rem;
+  }
+
+  &.text-danger:hover {
+    background-color: var(--bs-danger-bg-subtle);
+    color: var(--bs-danger) !important;
+  }
+
+  i {
+    width: 20px;
+    text-align: center;
+  }
+}
+
+.dropdown-divider {
+  margin: 0.5rem 0;
+}
+
+// Dark mode toggle switch
+.theme-switch {
+  position: relative;
+  width: 36px;
+  height: 20px;
+  background: var(--bs-secondary-bg);
+  border-radius: 999px;
+  transition: background 0.25s ease;
+  flex-shrink: 0;
+
+  &.active {
+    background: var(--bs-primary);
+  }
+
+  .theme-switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    border-radius: 50%;
+    transition: transform 0.25s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  &.active .theme-switch-thumb {
+    transform: translateX(16px);
+  }
+}
+
+// Logo hover effect
+a[routerLink="/dashboard"] {
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.02);
+  }
+}
